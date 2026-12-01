@@ -30,8 +30,9 @@ jobs:
     - name: Build (untraced, timed)
       if: matrix.mode == 'untraced'
       shell: bash
-      run: cargo test --target x86_64-unknown-linux-gnu --verbose --no-run
-    - uses: LalitMaganti/buildprof@v0.2.8
+      run: |
+        s=$(date +%s); cargo test --target x86_64-unknown-linux-gnu --verbose --no-run; echo "BUILD ${{ matrix.variant }} $(( $(date +%s) - s )) s"
+    - uses: LalitMaganti/buildprof@v0.3.0
       with:
         artifact-name: delta-${{ matrix.variant }}-${{ github.run_attempt }}-${{ matrix.mode }}
         command: cargo test --target x86_64-unknown-linux-gnu --verbose --no-run
